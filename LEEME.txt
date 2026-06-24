@@ -1,0 +1,55 @@
+ARENAS DE ARMILLA — CÓMO MANTENER ESTA WEB
+============================================
+
+1. CUANDO HAYA UN RESULTADO NUEVO
+----------------------------------
+Abre el archivo "datos.js" con cualquier editor de texto (Bloc de notas
+vale). Cambia los valores entre comillas: el resultado, la fecha del
+próximo partido, la posición en liga. Guarda. Todas las páginas que
+usan esos datos (de momento Inicio y Calendario) se actualizan solas
+la próxima vez que alguien las abra. No hay que tocar el HTML.
+
+No existe ninguna API gratuita que cubra esta competición (Tercera
+Federación / fase de ascenso), así que esto es lo más parecido a
+"automático" que se puede hacer sin pagar un servicio de datos.
+
+2. FOTOS Y ESCUDO REAL
+------------------------
+Carpeta "img/". Ahí ya están metidas las fotos reales que me pasaste
+(escudo, camiseta, afición, plano de accesos). Si quieres añadir o
+cambiar alguna, mira "img/LEEME.txt" para ver el nombre exacto que
+tiene que llevar cada archivo.
+
+3. INSTAGRAM EN LA GALERÍA
+-----------------------------
+La cuenta real del club es @arenasdearmilla. Instagram no deja sacar
+el feed completo gratis sin permiso de desarrollador del club, pero
+su botón oficial "Insertar" sí es gratis para publicaciones sueltas:
+
+  1. Entra en instagram.com/arenasdearmilla desde el navegador
+  2. Abre la publicación que quieras mostrar
+  3. Pulsa los tres puntos (···) → Insertar → Copiar código
+  4. Abre "galeria.html", busca <div class="rejilla-instagram">
+  5. Pega el código ahí dentro (puedes pegar varios, uno tras otro)
+  6. Guarda
+
+Esas publicaciones se actualizan solas en cuanto a "me gusta" y
+comentarios cada vez que alguien carga la página, porque Instagram
+las sirve en directo desde su propio servidor.
+
+4. ESTRUCTURA DE CARPETAS — NO LA ROMPAS
+-------------------------------------------
+arenas-armilla/
+  index.html, calendario.html, plantilla.html, noticias.html,
+  galeria.html, historia.html, contacto.html   -> páginas (cada una
+                                                   ya lleva su CSS y
+                                                   JS dentro, así que
+                                                   funcionan aunque
+                                                   las muevas sueltas)
+  datos.js                                      -> el archivo del punto 1
+  img/                                          -> fotos y escudo
+
+Si subes esto a un hosting (GitHub Pages, Netlify, lo que sea), sube
+la carpeta entera tal cual. Si solo mueves el .html sin "datos.js" ni
+"img/", la web sigue funcionando pero con los últimos datos guardados
+y los dibujos de relleno en vez de las fotos.
